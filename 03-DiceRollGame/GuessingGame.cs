@@ -1,0 +1,30 @@
+﻿public class GuessingGame
+{
+    private readonly Dice _dice;
+    private const int InitialTries = 3;
+
+    public GuessingGame(Dice dice)
+    {
+        _dice = dice;
+    }
+
+    public bool Play()
+    {
+        var diceRollResult = _dice.Roll();
+        Console.WriteLine(
+            $"Dice rolled. Guess what number it shows in {InitialTries} tries.");
+
+        var triesLeft = InitialTries;
+        while (triesLeft > 0)
+        {
+            var userGuess = ConsoleReader.ReadInteger("Enter a number:");
+            if(userGuess == diceRollResult)
+            {
+                return true;
+            }
+            Console.WriteLine("Wrong number");
+            --triesLeft;
+        }
+        return false;
+    }
+}
