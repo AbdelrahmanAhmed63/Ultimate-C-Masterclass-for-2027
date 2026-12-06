@@ -1,7 +1,11 @@
-﻿var random = new Random();
+﻿using _03_DiceRollGame.Game;
+using _03_DiceRollGame.Game.Enums;
+
+var random = new Random();
 var dice = new Dice(random);
 var guessingGame = new GuessingGame(dice);
 
 GameResult gameResult = guessingGame.Play();
+GuessingGame.PrintResult(gameResult);
 
 Console.ReadKey();

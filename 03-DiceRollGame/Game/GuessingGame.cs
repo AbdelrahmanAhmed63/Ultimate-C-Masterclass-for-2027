@@ -1,4 +1,9 @@
-﻿public class GuessingGame
+﻿using _03_DiceRollGame.Game.Enums;
+using _03_DiceRollGame.UserCommunication;
+
+namespace _03_DiceRollGame.Game;
+
+public class GuessingGame
 {
     private readonly Dice _dice;
     private const int InitialTries = 3;
@@ -18,7 +23,7 @@
         while (triesLeft > 0)
         {
             var userGuess = ConsoleReader.ReadInteger("Enter a number:");
-            if(userGuess == diceRollResult)
+            if (userGuess == diceRollResult)
             {
                 return GameResult.Victory;
             }
@@ -26,5 +31,14 @@
             --triesLeft;
         }
         return GameResult.Loss;
+    }
+
+    public static void PrintResult(GameResult gameResult)
+    {
+        string message = gameResult == GameResult.Victory
+            ? "You win!"
+            : "You loss :(";
+
+        Console.WriteLine(message);
     }
 }

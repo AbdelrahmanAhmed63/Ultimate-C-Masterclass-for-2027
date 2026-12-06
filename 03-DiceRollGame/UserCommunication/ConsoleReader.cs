@@ -1,4 +1,6 @@
-﻿public static class ConsoleReader
+﻿namespace _03_DiceRollGame.UserCommunication;
+
+public static class ConsoleReader
 {
     public static int ReadInteger(string message)
     {

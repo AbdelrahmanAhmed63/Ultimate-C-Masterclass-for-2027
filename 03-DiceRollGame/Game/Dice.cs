@@ -1,4 +1,6 @@
-﻿public class Dice
+﻿namespace _03_DiceRollGame.Game;
+
+public class Dice
 {
     private readonly Random _random;
     private const int SidesCount = 6;
