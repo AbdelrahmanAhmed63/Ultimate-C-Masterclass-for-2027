@@ -8,7 +8,7 @@
         _dice = dice;
     }
 
-    public bool Play()
+    public GameResult Play()
     {
         var diceRollResult = _dice.Roll();
         Console.WriteLine(
@@ -20,11 +20,11 @@
             var userGuess = ConsoleReader.ReadInteger("Enter a number:");
             if(userGuess == diceRollResult)
             {
-                return true;
+                return GameResult.Victory;
             }
             Console.WriteLine("Wrong number");
             --triesLeft;
         }
-        return false;
+        return GameResult.Loss;
     }
 }

@@ -2,6 +2,6 @@
 var dice = new Dice(random);
 var guessingGame = new GuessingGame(dice);
 
-bool xxx = guessingGame.Play();
+GameResult gameResult = guessingGame.Play();
 
 Console.ReadKey();
